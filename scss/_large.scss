@@ -1,0 +1,62 @@
+header, nav, main {
+    max-width: 960px;
+    margin: auto;
+}
+
+/* Reorder nav to appear between header and main */
+#pageWrapper {
+    display: flex;
+    flex-direction: column;
+}
+#content {
+    display: contents; // children participate directly in pageWrapper flex layout
+}
+#headerWrapper  { order: 1; }
+#navWrapper     { order: 2; }
+#mainWrapper    { order: 3; }
+#footerWrapper  { order: 4; }
+
+/* NAVIGATION STUFF GOES HERE  */
+#hamburgerBtn {
+    display: none;
+}
+
+.moveOver>.content {
+    transform: translateX(0);
+}
+
+#navWrapper {
+    background-color: rgba(160, 217, 217, 0.4);
+    border-bottom: 1px solid $greyColor;
+}
+
+nav {
+    background-color: transparent;
+    width: auto;
+    position: static;
+    transform: translateX(0);
+    ul {
+        display: flex;
+        margin-left: 2%;
+        border-left: 1px solid $greyColor;
+}
+    ul li a {
+        padding: .5rem 1rem;
+        color: $secondaryColor;
+        text-decoration: none;
+        text-align: left;
+        border-bottom: none;
+        border-right: 1px solid $greyColor;
+    }
+    ul li a:hover {background-color: rgba(69, 133, 140, 0.4);}
+    ul li.active a {color: $greyColor;}
+} // end nav
+
+main {
+    #hotelList {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+        align-items: start;
+    }
+}

@@ -1,0 +1,224 @@
+/* Prevent adjustments of font size after orientation changes in IE on Windows Phone and in iOS.  */
+html {
+    -webkit-text-size-adjust: 100%;
+    -ms-text-size-adjust: 100%;
+}
+
+/*  Apply a natural box layout model to all elements  */
+* {
+    -moz-box-sizing: border-box;
+    -webkit-box-sizing: border-box;
+    box-sizing: border-box;
+} // end all elements
+
+
+/* --------------------------- BODY --------------------------- */
+body {
+    font-family: $defaultFont;
+    font-weight: $lightWeight;
+    min-width: 320px;
+}
+
+
+/* --------------------------- HEADER --------------------------- */
+#headerWrapper {border-bottom: 1px solid $greyColor;}
+#headerWrapper {
+    position: relative;
+    z-index: 20;
+}
+header {
+    display: grid;
+    grid-template-columns: 50px auto 44px;
+    column-gap: $gutter;
+    align-items: center; //vertically
+    padding: .5rem $gutter;
+    span {
+        font-size: 1.6rem;
+        font-weight: $lightWeight;
+        color: $primaryColor;
+    }
+} // end header
+
+
+/* --------------------------- NAVIGATION STUFF GOES HERE --------------------------- */
+
+#hamburgerBtn {
+    margin: 0;
+    background: none;
+    border: none;
+    width: 44px;
+    height: 44px;
+    cursor: pointer;
+    color: $secondaryColor;
+    &::before { content: "\2630"; } // Unicode for hamburger icon
+} // end hamburger button
+
+.moveOver #hamburgerBtn {
+    position: absolute;
+    right: 180px;
+    top: 3rem;
+    z-index: 25;
+}
+
+nav {
+        background-color: rgba(160, 217, 217, 0.4);
+        width: 180px;
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        right: 0;
+    z-index: 10;
+        transform: translateX(100%);
+         
+    ul {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+
+        li a {
+                display: block;
+                padding: .9rem .5rem;
+                color: $secondaryColor;
+                text-decoration: none;
+                text-align: right;
+                border-bottom: 1px solid $greyColor;
+            }
+
+            li a:hover {background-color: rgba(69, 133, 140, 0.4);}
+            li.active a {color: $greyColor;}
+        }
+    }
+ // end nav
+
+ .moveOver #hamburgerBtn::before {content: "\2715";} // Unicode for X icon
+
+ .moveOver #headerWrapper {
+     border-bottom-color: transparent;
+ } // hide fixed header border while drawer is open
+
+ #mainWrapper,
+ #footerWrapper {
+     transition: transform 500ms ease;
+ } // smooth open AND close
+
+ .moveOver #mainWrapper,
+ .moveOver #footerWrapper {
+     transform: translateX(-180px);
+ } // shift page content left to reveal nav
+
+ nav {
+     transition: transform 500ms ease;
+ } // smooth open AND close
+
+ .moveOver nav {
+     transform: translateX(0);
+ } // slide nav into view
+
+.moveOver nav ul {
+    padding-top: 3rem;
+} // keep first link clear of close button hit area
+
+ #pageWrapper {
+    position: relative;
+    overflow-x: hidden;
+ } // end page wrapper
+
+
+
+
+
+
+
+
+
+
+
+
+/* --------------------------- MAIN --------------------------- */
+main {
+    h1 {
+        padding: 1rem $gutter.5rem $gutter;
+        font-size: 1.5rem;
+        color: $secondaryColor;
+        font-weight: $lightWeight
+    }
+    p {
+        padding: .5rem $gutter;
+        color: #333;
+        line-height: $leading;
+    }
+
+    #hotelList {
+        padding: .5rem $gutter 1rem $gutter;
+        display: grid;
+        gap: 1rem;
+
+        section {
+            display: grid;
+            grid-template-columns: 1fr;
+            grid-template-areas:
+                "name"
+                "image"
+                "address"
+                "phone";
+            gap: .5rem;
+            border: 1px solid $greyColor;
+            background-color: rgba(160, 217, 217, 0.18);
+            padding: .75rem;
+
+            img {
+                grid-area: image;
+                width: 100%;
+                height: auto;
+                display: block;
+            }
+
+            h2 {
+                grid-area: name;
+                margin: 0;
+                color: $secondaryColor;
+                font-size: 1.2rem;
+            }
+
+            address {
+                grid-area: address;
+                font-style: normal;
+                line-height: 1.4;
+                color: #333;
+            }
+
+            button {
+                grid-area: phone;
+                background-color: $accentColor;
+                color: white;
+                border: none;
+                padding: .6rem .8rem;
+                font-size: .9rem;
+                border-radius: 4px;
+                cursor: pointer;
+                font-family: inherit;
+                font-weight: $normalWeight;
+            }
+
+            button:hover {
+                opacity: 0.9;
+            }
+        }
+    }
+}// end main
+
+
+
+/* --------------------------- FOOTER --------------------------- */
+#footerWrapper {
+    background-color: $primaryColor
+} // end footer wrapper
+
+footer {
+    font-size: .85rem;
+    padding: 1rem $gutter;
+    color: $greyColor;
+    text-align: center;
+    line-height: $leading;
+    a {color: $greyColor;}
+}// end footer

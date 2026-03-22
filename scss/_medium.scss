@@ -1,0 +1,20 @@
+/* NAVIGATION STUFF GOES HERE  */
+
+main {
+	#hotelList {
+		section {
+			grid-template-columns: 200px 1fr;
+			grid-template-areas:
+				"image name"
+				"image address"
+				"image phone";
+			column-gap: 1rem;
+			align-items: start;
+
+			img {
+				width: 100%;
+				max-width: 200px;
+			}
+		}
+	}
+}
